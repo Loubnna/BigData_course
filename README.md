@@ -6,13 +6,13 @@
 |---|---|---|
 | aouchar cylia | 01 | 1-3 |
 | Lazhari Loubna | 02 | 4-5 |
-| Maache Kenza | 03 | 5-6 |
-| Zemmour  Litissia | 04 | 7 |
-| Zemmour  Litissia | 04 | 8 |
+| Maache Kenza | 03 | 6-7 |
+| Zemmour  Litissia | 04 | 8|
+| Zemmour  Litissia | 04 | 9 |
 
 ## Executive summary
 
-(2-3 sentences, written by the group at the end.)
+
 
 ## Phase A: main findings
 
@@ -51,5 +51,5 @@ We removed trips dated outside the period,trips of 1 minute or less or more than
 
 ## Phase B: performance experiment (Task 8)
 
-(to be completed by Member D)
+(to be completed by Zemmour  Litissia)
 
