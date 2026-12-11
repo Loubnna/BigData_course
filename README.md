@@ -7,8 +7,7 @@
 | aouchar cylia | 01 | 1-3 |
 | Lazhari Loubna | 02 | 4-5 |
 | Maache Kenza | 03 | 6-7 |
-| Zemmour  Litissia | 04 | 8|
-| Zemmour  Litissia | 04 | 9 |
+| Zemmour  Litissia | 04 | 8-9|
 
 ## Executive summary
 
@@ -19,9 +18,9 @@
 ### Tasks 1-3 (aouchar cylia)
 
 **Task 1: loading and cleaning.** We read the three monthly Parquet files
-(January to March 2024).
-There are 9,554,778 trips before cleaning and 9,297,422 after (about 2.7% removed).
-We removed trips dated outside the period,trips of 1 minute or less or more than 180 minutes,and trips with a distance of 0 or more than 100 miles.We added the columns `duration_min`,`hour` and `day_of_week`.
+(January to March 2024).There are 9,554,778 trips before cleaning and
+9,297,422 after(about 2.7% removed).We removed trips dated outside the
+period,trips of 1 minute or less or more than 180 minutes,and trips with a distance of 0 or more than 100 miles.We added the columns `duration_min`,`hour` and `day_of_week`.
 
 **Task 2: select, filter and sort.**
 - The 10 longest trips are between 97 and 100 miles and all end in zone 265.
