@@ -57,6 +57,6 @@ period,trips of 1 minute or less or more than 180 minutes,and trips with a dista
 | Member | Tasks | Main contribution |
 |---|---|---|
 | aouchar cylia | 1-3 | Data loading and cleaning, filtering, groupBy,analysis in the notebook |
-| Lazhari Loubna | 4-5 | (to be completed) |
-| Maache Kenza | 6-7 | (to be completed) |
-| Zemmour Litissia | 8-9 | (to be completed) |
+| Lazhari Loubna | 4-5 | (completed) |
+| Maache Kenza | 6-7 | (completed) |
+| Zemmour Litissia | 8-9 | (completed) |
