@@ -83,4 +83,149 @@ Per day of the week (1 = Sunday ... 7 = Saturday):
 
 | Question | Answer |
 |---|---|
-| Why is the average tip of cash trips close to 0? | Card tips go through the taxi meter, so they are recorded. Cash tips are given directly to the driver and never entered in the system. The 0.0
+| Why is the average tip of cash trips close to 0? | Card tips go through the taxi meter, so they are recorded. Cash tips are given directly to the driver and never entered in the system. The 0.0 does not mean cash passengers do not tip: it means their tips are not recorded. |
+
+Credit cards account for 77% of trips. Thursday is the busiest day and has the
+longest average duration; Monday has the fewest trips.
+
+### Task 4 · Join tables
+
+Per pickup borough:
+
+| pu_borough | nb_trips | avg_duration | avg_distance |
+|---|---|---|---|
+| Manhattan | 8,359,677 | 13.53 | 2.36 |
+| Queens | 798,456 | 34.28 | 12.77 |
+| Brooklyn | 87,347 | 31.39 | 5.93 |
+| Unknown | 28,991 | 15.47 | 3.44 |
+| Bronx | 21,100 | 37.24 | 7.62 |
+| N/A | 1,614 | 32.29 | 10.75 |
+| Staten Island | 160 | 26.65 | 11.31 |
+| EWR | 77 | 26.77 | 12.09 |
+
+The 10 most frequent (pickup, dropoff) borough pairs:
+
+| pu_borough | do_borough | nb_trips | avg_duration | avg_distance |
+|---|---|---|---|---|
+| Manhattan | Manhattan | 7,863,549 | 12.35 | 1.92 |
+| Queens | Manhattan | 470,655 | 38.37 | 13.96 |
+| Manhattan | Queens | 246,218 | 35.34 | 11.23 |
+| Manhattan | Brooklyn | 173,022 | 28.96 | 6.46 |
+| Queens | Queens | 163,500 | 19.44 | 7.02 |
+| Queens | Brooklyn | 121,269 | 36.81 | 13.61 |
+| Brooklyn | Brooklyn | 44,265 | 23.25 | 3.40 |
+| Brooklyn | Manhattan | 29,947 | 37.48 | 7.24 |
+| Manhattan | Bronx | 25,461 | 31.41 | 8.70 |
+| Queens | N/A | 22,729 | 39.82 | 21.13 |
+
+| Question | Answer |
+|---|---|
+| Zones with no trip started (left_anti) | 4 zones: 5 (Arden Heights, Staten Island), 103 and 104 (Governor's Island/Ellis Island/Liberty Island, Manhattan), 110 (Great Kills Park, Staten Island) |
+
+Queens trips are much longer because Queens includes JFK and LaGuardia airports.
+
+### Task 5 · Busiest routes (Spark SQL)
+
+```sql
+SELECT pu.Zone AS pickup_zone, do.Zone AS dropoff_zone,
+       COUNT(*) AS nb_trips,
+       ROUND(AVG(t.duration_min), 2) AS avg_duration,
+       ROUND(AVG(t.trip_distance), 2) AS avg_distance
+FROM trips t
+INNER JOIN zones pu ON t.PULocationID = pu.LocationID
+INNER JOIN zones do ON t.DOLocationID = do.LocationID
+GROUP BY pu.Zone, do.Zone
+HAVING COUNT(*) >= 1000
+ORDER BY nb_trips DESC
+LIMIT 10
+```
+
+| pickup_zone | dropoff_zone | nb_trips | avg_duration | avg_distance |
+|---|---|---|---|---|
+| Upper East Side South | Upper East Side North | 64,070 | 7.16 | 1.06 |
+| Upper East Side North | Upper East Side South | 56,712 | 7.97 | 1.04 |
+| Upper East Side North | Upper East Side North | 44,842 | 4.83 | 0.65 |
+| Upper East Side South | Upper East Side South | 41,825 | 5.72 | 0.66 |
+| Midtown Center | Upper East Side South | 30,997 | 9.08 | 1.07 |
+| Lincoln Square East | Upper West Side South | 26,869 | 6.18 | 1.00 |
+| Upper East Side South | Midtown Center | 26,672 | 9.26 | 1.06 |
+| Upper West Side South | Lincoln Square East | 26,599 | 6.03 | 0.89 |
+| Midtown Center | Upper East Side North | 26,370 | 13.07 | 1.95 |
+| Upper West Side South | Upper West Side North | 25,554 | 5.12 | 0.84 |
+
+The busiest routes are short trips (under 14 min) inside or between neighbouring
+Manhattan zones, mainly on the Upper East and Upper West Side.
+
+### Task 6 · When is the city busy?
+
+![Trips per pickup hour](output/task6_trips_per_hour.png)
+![Average duration per pickup hour](output/task6_duration_per_hour.png)
+
+Trips are lowest at 4 AM (53,763) and rise during the morning to a peak at 6 PM
+(673,582), then decrease after 7 PM. The average duration is the shortest at 2 AM
+(11.91 min) and the longest at 3 PM (17.96 min). Daytime trips are longer because
+of traffic congestion, while night trips are faster on empty roads. The small rise
+at 5-6 AM (about 16 min) may come from long airport trips.
+
+### Task 7 · Window functions
+
+Top 3 pickup zones per borough:
+
+| Borough | Rank 1 | Rank 2 | Rank 3 |
+|---|---|---|---|
+| Manhattan | Midtown Center (446,499) | Upper East Side South (433,516) | Upper East Side North (409,783) |
+| Queens | JFK Airport (415,297) | LaGuardia Airport (280,562) | East Elmhurst (36,873) |
+| Brooklyn | Downtown Brooklyn/MetroTech (5,396) | Brooklyn Heights (4,823) | Williamsburg (North Side) (4,173) |
+| Bronx | Mott Haven/Port Morris (1,785) | Co-Op City (1,197) | East Concourse/Concourse Village (1,133) |
+| Staten Island | Arrochar/Fort Wadsworth (42) | Bloomfield/Emerson Hill (15) | South Beach/Dongan Hills (15) |
+| EWR | Newark Airport (77) | - | - |
+
+Daily trips and 7-day moving average (chart: `output/task7_daily_trips.png`).
+The moving average grows from about 76,000 trips in early January to about
+112,000 in March. For the first 6 days the average uses fewer than 7 days.
+
+| Question | Answer |
+|---|---|
+| Which days are far below their 7-day average, and why? | 2024-02-13: 67,759 trips (-30.3%); 2024-02-19: 73,937 (-23.2%), Presidents' Day holiday; 2024-01-07: 65,698 (-22.4%), a Sunday after the holiday period. The reason for Feb 13 cannot be confirmed with taxi data alone (weather or an event are possible). |
+
+## Phase B: execution and performance (Tasks 8-9)
+
+### Task 8 · Performance experiment
+
+Run time of Task 3 on the full data (Jan-Mar 2024). Each setting was run 3 times;
+the timed action is collect().
+
+| Setting | Run 1 (s) | Run 2 (s) | Run 3 (s) | Average (s) |
+|---|---|---|---|---|
+| local[1], Parquet | ... | ... | ... | ... |
+| local[*], Parquet | ... | ... | ... | ... |
+| local[*], CSV copy | ... | ... | ... | ... |
+
+**local[1] vs local[*] (Parquet).** With one core, Spark processes the partitions
+one after another, whereas local[*] uses all the cores in parallel, so the same
+job is about ... times faster.
+
+**Parquet vs CSV (local[*]).** Parquet is a compressed columnar format that stores
+the schema and reads only the columns needed (column pruning). CSV is text: Spark
+must read and parse every column, and inferSchema adds an extra pass over the
+files. The CSV run is about ... times slower than Parquet.
+
+### Task 9 · Busy hours of each zone
+
+![Trips per hour for the 20 busiest pickup zones](output/task10_heatmap.png)
+
+At night (0h-4h59), East Village is the busiest zone, followed by West Village and
+Clinton East. In the morning (6h-9h59), Upper East Side North comes first, then
+Penn Station and Upper East Side South, which matches commuting trips. JFK stays
+very active from the afternoon until late evening, and LaGuardia is almost empty
+between 3h and 6h59. The most frequent hours among the 20 zones are 6 PM, 5 PM and
+7 PM; the least frequent are 4 AM, 5 AM and 3 AM.
+
+## Member contributions
+
+| Member | Name | Tasks | Commits | Pull Requests | What I did |
+|---|---|---|---|---|---|
+| A | aouchar cylia | 1-3 | ... | ... | Data loading and cleaning, filtering and sorting, groupBy aggregations and analysis |
+| B | Lazhari Loubna | 4-5 | ... | ... | Joins with the zone table (inner, left_anti), Spark SQL busiest routes |
+| C | Maache Kenza | 6-7 | ... | ... | Hourly charts, top zones per borough with row_number, 7-day moving average |
+| D | Zemmour Litissia | 8-9 | ... | ... | Parquet vs CSV experiment, busy hours heatmap and day/hour analysis |
