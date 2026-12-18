@@ -159,6 +159,7 @@ Manhattan zones, mainly on the Upper East and Upper West Side.
 ### Task 6 · When is the city busy?
 
 ![Trips per pickup hour](output/task6_trips_per_hour.png)
+
 ![Average duration per pickup hour](output/task6_duration_per_hour.png)
 
 Trips are lowest at 4 AM (53,763) and rise during the morning to a peak at 6 PM
@@ -180,7 +181,8 @@ Top 3 pickup zones per borough:
 | Staten Island | Arrochar/Fort Wadsworth (42) | Bloomfield/Emerson Hill (15) | South Beach/Dongan Hills (15) |
 | EWR | Newark Airport (77) | - | - |
 
-Daily trips and 7-day moving average (chart: `output/task7_daily_trips.png`).
+![Daily trips and 7-day moving average](output/task7_daily_trips.png)
+
 The moving average grows from about 76,000 trips in early January to about
 112,000 in March. For the first 6 days the average uses fewer than 7 days.
 
@@ -211,7 +213,6 @@ must read and parse every column, and inferSchema adds an extra pass over the
 files. The CSV run is about ... times slower than Parquet.
 
 ### Task 9 · Busy hours of each zone
-
 ![Trips per hour for the 20 busiest pickup zones](output/task10_heatmap.png)
 
 At night (0h-4h59), East Village is the busiest zone, followed by West Village and
