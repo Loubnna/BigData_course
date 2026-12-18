@@ -213,15 +213,20 @@ must read and parse every column, and inferSchema adds an extra pass over the
 files. The CSV run is about ... times slower than Parquet.
 
 ### Task 9 · Busy hours of each zone
+
 ![Trips per hour for the 20 busiest pickup zones](output/task10_heatmap.png)
 
 At night (0h-4h59), East Village is the busiest zone, followed by West Village and
-Clinton East. In the morning (6h-9h59), Upper East Side North comes first, then
-Penn Station and Upper East Side South, which matches commuting trips. JFK stays
-very active from the afternoon until late evening, and LaGuardia is almost empty
-between 3h and 6h59. The most frequent hours among the 20 zones are 6 PM, 5 PM and
-7 PM; the least frequent are 4 AM, 5 AM and 3 AM.
+Clinton East. ... (الفقرة الحالية بدون تغيير)
 
+**Busiest days and hours.**
+
+![Busiest days and hours](output/task9_days_heatmap.png)
+
+![Number of trips per day of the week](output/task9_trips_per_day.png)
+
+Thursday is the busiest day (1,504,836 trips), followed by Saturday (1,450,287)
+and Friday (1,399,597). Monday is the quietest day (1,102,483 trips).
 ## Member contributions
 
 | Member | Name | Tasks | Commits | Pull Requests | What I did |
