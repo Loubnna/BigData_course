@@ -192,6 +192,12 @@ The moving average grows from about 76,000 trips in early January to about
 
 ## Phase B: execution and performance (Tasks 8-9)
 
+### Task 8 · Performance experiment
+
+Run time of Task 3 on the full data (Jan-Mar 2024). Each setting was run 3 times;
+the timed action is collect().
+
+
 | Setting | Run 1 (s) | Run 2 (s) | Run 3 (s) | Average (s) |
 |---|---|---|---|---|
 | local[1], Parquet | 14.79 | 10.45 | 9.44 | 11.56 |
@@ -226,6 +232,8 @@ between 3h and 6h59. The most frequent hours among the 20 zones are 6 PM, 5 PM a
 
 Thursday is the busiest day (1,504,836 trips), followed by Saturday (1,450,287)
 and Friday (1,399,597). Monday is the quietest day (1,102,483 trips).
+
+
 ## Member contributions
 
 | Member | Name | Tasks | Commits | Pull Requests | What I did |
