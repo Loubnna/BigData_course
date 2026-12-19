@@ -192,32 +192,31 @@ The moving average grows from about 76,000 trips in early January to about
 
 ## Phase B: execution and performance (Tasks 8-9)
 
-### Task 8 · Performance experiment
-
-Run time of Task 3 on the full data (Jan-Mar 2024). Each setting was run 3 times;
-the timed action is collect().
-
 | Setting | Run 1 (s) | Run 2 (s) | Run 3 (s) | Average (s) |
 |---|---|---|---|---|
-| local[1], Parquet | ... | ... | ... | ... |
-| local[*], Parquet | ... | ... | ... | ... |
-| local[*], CSV copy | ... | ... | ... | ... |
+| local[1], Parquet | 14.79 | 10.45 | 9.44 | 11.56 |
+| local[*], Parquet | 5.75 | 4.03 | 3.99 | 4.59 |
+| local[*], CSV copy | 72.54 | 53.14 | 52.26 | 59.31 |
 
 **local[1] vs local[*] (Parquet).** With one core, Spark processes the partitions
 one after another, whereas local[*] uses all the cores in parallel, so the same
-job is about ... times faster.
+job is about 2.52 times faster.
 
 **Parquet vs CSV (local[*]).** Parquet is a compressed columnar format that stores
 the schema and reads only the columns needed (column pruning). CSV is text: Spark
 must read and parse every column, and inferSchema adds an extra pass over the
-files. The CSV run is about ... times slower than Parquet.
+files. The CSV run is about 12.92 times slower than Parquet.
 
 ### Task 9 · Busy hours of each zone
 
 ![Trips per hour for the 20 busiest pickup zones](output/task10_heatmap.png)
 
 At night (0h-4h59), East Village is the busiest zone, followed by West Village and
-Clinton East. ... (الفقرة الحالية بدون تغيير)
+Clinton East. In the morning (6h-9h59), Upper East Side North comes first, then
+Penn Station and Upper East Side South, which matches commuting trips. JFK stays
+very active from the afternoon until late evening, and LaGuardia is almost empty
+between 3h and 6h59. The most frequent hours among the 20 zones are 6 PM, 5 PM and
+7 PM; the least frequent are 4 AM, 5 AM and 3 AM.
 
 **Busiest days and hours.**
 
