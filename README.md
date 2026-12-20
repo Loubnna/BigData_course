@@ -238,7 +238,7 @@ and Friday (1,399,597). Monday is the quietest day (1,102,483 trips).
 
 | Member | Name | Tasks | Commits | Pull Requests | What I did |
 |---|---|---|---|---|---|
-| A | aouchar cylia | 1-3 | ... | ... | Data loading and cleaning, filtering and sorting, groupBy aggregations and analysis |
-| B | Lazhari Loubna | 4-5 | ... | ... | Joins with the zone table (inner, left_anti), Spark SQL busiest routes |
-| C | Maache Kenza | 6-7 | ... | ... | Hourly charts, top zones per borough with row_number, 7-day moving average |
-| D | Zemmour Litissia | 8-9 | ... | ... | Parquet vs CSV experiment, busy hours heatmap and day/hour analysis |
+| A | aouchar cylia | 1-3 | Data loading and cleaning, filtering and sorting, groupBy aggregations and analysis |
+| B | Lazhari Loubna | 4-5 | Joins with the zone table (inner, left_anti), Spark SQL busiest routes |
+| C | Maache Kenza | 6-7 | Hourly charts, top zones per borough with row_number, 7-day moving average |
+| D | Zemmour Litissia | 8-9 | Parquet vs CSV experiment, busy hours heatmap and day/hour analysis |
