@@ -5,10 +5,10 @@ Big Data with PySpark · group project · Subject 2
 
 | Member | Name | Student ID | GitHub username | Tasks |
 |---|---|---|---|---|
-| A | aouchar cylia | 01 | aoucharcylia | 1-3 |
-| B | Lazhari Loubna | 02 | Loubnna | 4-5 |
-| C | Maache Kenza | 03 | Kenza1108 | 6-7 |
-| D | Zemmour Litissia | 04 | litissia.zem | 8-9 |
+| A | aouchar cylia | 202233166308| aoucharcylia | 1-3 |
+| B | Lazhari Loubna | 33023459 | Loubnna | 4-5 |
+| C | Maache Kenza | 202233147917 | Kenza1108 | 6-7 |
+| D | Zemmour Litissia | 202233172117 | litissia.zem | 8-9 |
 
 ## Executive summary
 
