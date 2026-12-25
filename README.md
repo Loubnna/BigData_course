@@ -1,4 +1,4 @@
-# NYC Taxi Trip Time - Group 02
+# NYC Taxi Trip Time - Group 06
 Big Data with PySpark · group project · Subject 2
 
 ## Team members
