@@ -89,6 +89,7 @@ Credit cards account for 77% of trips. Thursday is the busiest day and has the
 longest average duration; Monday has the fewest trips.
 
 ### Task 4 · Join tables
+Here we combine data from different datasets using Spark SQL joins. The objective is to enrich taxi trip information by integrating related data and identifying relationships between datasets. The output shows the resulting joined dataset, allowing a more comprehensive analysis of taxi trips.
 
 Per pickup borough:
 
@@ -124,7 +125,9 @@ The 10 most frequent (pickup, dropoff) borough pairs:
 
 Queens trips are much longer because Queens includes JFK and LaGuardia airports.
 
+
 ### Task 5 · Busiest routes (Spark SQL)
+This task applies aggregation functions to summarize taxi trip data and extract meaningful insights. Using operations such as GROUP BY, COUNT, SUM, and AVG, we obtain statistical summaries that help identify patterns and trends in taxi activity.
 
 ```sql
 SELECT pu.Zone AS pickup_zone, do.Zone AS dropoff_zone,
